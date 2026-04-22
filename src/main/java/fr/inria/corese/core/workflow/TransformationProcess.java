@@ -5,7 +5,7 @@ import fr.inria.corese.core.sparql.api.IDatatype;
 import fr.inria.corese.core.sparql.datatype.DatatypeMap;
 import fr.inria.corese.core.sparql.exceptions.EngineException;
 import fr.inria.corese.core.sparql.triple.parser.Context;
-import fr.inria.corese.core.transform.Transformer;
+//import fr.inria.corese.core.transform.Transformer;
 
 /**
  * @author Olivier Corby, Wimmics INRIA I3S, 2016
@@ -15,7 +15,6 @@ public class TransformationProcess extends WorkflowProcess {
     static final String TEMPLATE_RESULT = "?templateResult";
     private boolean isDefault = false;
     private boolean template = false;
-    private Transformer transfomer;
 
     public TransformationProcess(String p) {
         setPath(p);
@@ -44,7 +43,8 @@ public class TransformationProcess extends WorkflowProcess {
         data.getEventManager().finish(Event.WorkflowTransformation, getPath());
         data.getEventManager().show(Event.WorkflowTransformation, false);
     }
-
+    
+/*
     @Override
     public Data run(Data data) throws EngineException {
         if (data.getMappings() != null && data.getMappings().getQuery().isTemplate()) {
@@ -77,12 +77,14 @@ public class TransformationProcess extends WorkflowProcess {
         complete(t, data, res);
         return res;
     }
+*/
 
     @Override
     public String stringValue(Data data) {
         return data.getTemplateResult();
     }
 
+/*
     void init(Transformer t, Data data, Context c) {
         if (c != null) {
             t.getContextManager().setContext(c);
@@ -97,10 +99,11 @@ public class TransformationProcess extends WorkflowProcess {
 
     /**
      * @param transfomer the transfomer to set
-     */
+     *_/
     public void setTransfomer(Transformer transfomer) {
         this.transfomer = transfomer;
     }
+*/
 
     @Override
     public String getTransformation() {

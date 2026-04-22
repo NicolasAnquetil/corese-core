@@ -5,13 +5,13 @@ import fr.inria.corese.core.Graph;
 import fr.inria.corese.core.kgram.core.Mappings;
 import fr.inria.corese.core.query.QueryProcess;
 import fr.inria.corese.core.sparql.api.IDatatype;
+import fr.inria.corese.core.sparql.api.TemplateVisitor;
 import fr.inria.corese.core.sparql.datatype.DatatypeMap;
 import fr.inria.corese.core.sparql.exceptions.EngineException;
 import fr.inria.corese.core.sparql.triple.function.term.Binding;
 import fr.inria.corese.core.sparql.triple.parser.Context;
 import fr.inria.corese.core.sparql.triple.parser.Dataset;
 import fr.inria.corese.core.storage.api.datamanager.DataManager;
-import fr.inria.corese.core.transform.TemplateVisitor;
 import fr.inria.corese.core.visitor.solver.QuerySolverVisitorTransformer;
 
 import java.util.ArrayList;

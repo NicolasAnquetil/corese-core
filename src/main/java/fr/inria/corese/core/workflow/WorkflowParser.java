@@ -16,8 +16,6 @@ import fr.inria.corese.core.sparql.exceptions.SafetyException;
 import fr.inria.corese.core.sparql.triple.parser.Access;
 import fr.inria.corese.core.sparql.triple.parser.Context;
 import fr.inria.corese.core.sparql.triple.parser.NSManager;
-import fr.inria.corese.core.transform.ContextBuilder;
-import fr.inria.corese.core.transform.TransformerUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -95,7 +93,10 @@ public class WorkflowParser {
     public static final String MODE_PARAM = Context.STL_MODE;
     public static final String TEXT_PARAM = Context.STL_ARG;
     public static final String JSON_FORMAT = NSManager.STL + "json";
-    static final String[] propertyList = {NAME, DEBUG, DISPLAY, RESULT, MODE, COLLECT};
+    public static final String JSON = NSManager.STL + "json";
+    public static final String TURTLE = NSManager.STL + "turtle";
+     public static final String RDFXML = NSManager.STL + "rdfxml";
+   static final String[] propertyList = {NAME, DEBUG, DISPLAY, RESULT, MODE, COLLECT};
     static final ArrayList<String> topLevel;
     private static final Logger logger = LoggerFactory.getLogger(WorkflowParser.class);
 
@@ -191,7 +192,7 @@ public class WorkflowParser {
         map.put(wf.getLabel(), sw);
         sw.setServerMode(isServerMode());
         loop(wf);
-        context(wf);
+        //context(wf);
         parseNode(wf);
         complete(sw, wf.getValue());
         return sw;
@@ -322,7 +323,7 @@ public class WorkflowParser {
      * [] a sw:Workflow ;
      * sw:param [ sw:test 12 ]
      * Parse sw:param as Workflow Context.
-     */
+     *_/
     void context(Node wf) {
         Node c = getNode(PARAM, wf);
         if (c == null) {
@@ -349,6 +350,7 @@ public class WorkflowParser {
         Context context = cb.process(c);
         sw.setContext(context);
     }
+    */
 
     void complete(Graph g) {
         if (sw.getContext() != null) {
@@ -503,11 +505,11 @@ public class WorkflowParser {
     }
 
     Loader.format getFormat(String format) {
-        if (format.equals(TransformerUtils.TURTLE)) {
+        if (format.equals(TURTLE)) {
             return Loader.format.TURTLE_FORMAT;
-        } else if (format.equals(TransformerUtils.RDFXML)) {
+        } else if (format.equals(RDFXML)) {
             return Loader.format.RDFXML_FORMAT;
-        } else if (format.equals(TransformerUtils.JSON)) {
+        } else if (format.equals(JSON)) {
             return Loader.format.JSONLD_FORMAT;
         }
         return Loader.format.UNDEF_FORMAT;

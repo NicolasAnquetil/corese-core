@@ -8,10 +8,8 @@ import fr.inria.corese.core.sparql.triple.parser.Context;
 import fr.inria.corese.core.sparql.triple.parser.NSManager;
 import fr.inria.corese.core.load.Load;
 import fr.inria.corese.core.load.LoadException;
-import fr.inria.corese.core.transform.Transformer;
 import fr.inria.corese.core.kgram.api.core.PointerType;
 import fr.inria.corese.core.sparql.api.IDatatype;
-import fr.inria.corese.core.transform.TransformerUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -30,12 +28,12 @@ public class ShapeWorkflow extends SemanticWorkflow {
     public static final String SHAPE_TRANS_TEST     = "/user/corby/home/AAData/sttl/datashape/main";
     public static final String SHAPE_TRANS_TEST_LDS = "/user/corby/home/AAData/sttl/datashape/main";
     public static final String SHAPE_SHAPE          = "/data/shape4shape.ttl";
-    public static final String SHAPE_TRANS          = TransformerUtils.DATASHAPE;
-    public static final String FORMAT               = TransformerUtils.TURTLE;
-    public static final String FORMAT_HTML          = TransformerUtils.TURTLE_HTML;
+    public static final String SHAPE_TRANS          = NSManager.STL + "dsmain";
+    public static final String FORMAT               = NSManager.STL + "turtle";
+    public static final String FORMAT_HTML          = NSManager.STL + "hturtle";
     private static final String NL                  = "\n";
     
-    static final String MAIN = TransformerUtils.STL_MAIN;
+    static final String MAIN = NSManager.STL + "main";
     static final String SHAPE_NODE  = NSManager.SHAPE + "shapeNode";
     static final String SHAPE_GRAPH = NSManager.SHAPE + "shapeGraph";
     static final IDatatype dtnode  = DatatypeMap.newResource(SHAPE_NODE);
@@ -151,7 +149,8 @@ public class ShapeWorkflow extends SemanticWorkflow {
         }
         return Graph.create();
     }
-    
+
+    /*
     public Graph process(Graph g, Graph s, boolean graph, IDatatype... param) {
         Transformer t = Transformer.create(g, SHAPE_TRANS);
         t.getContextManager().getContext().export(SHAPE_NAME, DatatypeMap.createObject(s));
@@ -189,7 +188,7 @@ public class ShapeWorkflow extends SemanticWorkflow {
         Graph res = t.getVisitor().visitedGraph();
         res.init();
         return res;
-    }
+    }*/
     
     /**
      * Draft: validate shape with shape4shape.ttl
@@ -212,11 +211,11 @@ public class ShapeWorkflow extends SemanticWorkflow {
 
     @Override
     public String stringValue(Data data){
-        String res ;
+        String res = "" ;
         if (data.getVisitedGraph().size() == 0){
             res = success();
         }
-        else {
+/*        else {
             try {
                 Transformer t = Transformer.create(data.getVisitedGraph(), resultFormat);
                 res = t.transform();
@@ -224,7 +223,7 @@ public class ShapeWorkflow extends SemanticWorkflow {
                 logger.error(ex.getMessage());
                 res = "";
             }
-        }
+        }*/
         return res;
     }
     
